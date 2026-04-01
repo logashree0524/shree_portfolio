@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logashree | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #00d2ff;
+            --secondary-blue: #3a7bd5;
+            --bg-dark: #020b18;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --neon-glow: 0 0 20px rgba(0, 210, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ambient-light {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            top: -10%;
+            right: -10%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            position: relative;
+        }
+
+        .section {
+            display: none;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .hero-text { flex: 1; }
+        
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-blue);
+            box-shadow: var(--neon-glow);
+            object-fit: cover;
+            padding: 5px;
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 10px; }
+        h1 span { color: var(--primary-blue); text-shadow: var(--neon-glow); }
+        
+        .role {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 { color: var(--primary-blue); margin-bottom: 10px; }
+
+        .btn-group {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .contact-link {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .contact-link:hover {
+            color: var(--primary-blue);
+            text-shadow: var(--neon-glow);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero-flex { flex-direction: column-reverse; text-align: center; justify-content: center;}
+            h1 { font-size: 2.5rem; }
+            .profile-img { width: 200px; height: 200px; }
+            body { overflow-y: auto; height: auto; padding: 50px 0; }
+            .btn-group { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light"></div>
+
+    <div class="container">
+        
+        <div class="section active" id="page1">
+            <div class="hero-flex">
+                <div class="hero-text">
+                    <span class="role">Full-Stack Developer</span>
+                    <h1>Hi, I'm <br><span>V. LOGASHREE</span></h1>
+                    <p style="color: #94a3b8; max-width: 450px;">Building digital experiences that merge creativity with technology. Specializing in modern web development.</p>
+                    <div class="btn-group">
+                        <button class="btn" onclick="showPage('page2')">Next <i class="fas fa-chevron-right"></i></button>
+                        <a href="resume.pdf" target="_blank" class="btn btn-outline">Resume <i class="fas fa-file-download"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <img src="shree.jpeg" alt="Profile" class="profile-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="page2">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Technical <span style="color:var(--primary-blue)">Skills</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, JavaScript, React.js, Basics Excel</p>
+                </div>
+                <div class="card">
+                    <h3>Design</h3>
+                    <p>Canva, Photoshop, Figma</p>
+                </div>
+                <div class="card">
+                    <h3>Backend</h3>
+                    <p>Node.js (Learning), MongoDB</p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="showPage('page1')">Back</button>
+                <button class="btn" onclick="showPage('page3')">Projects <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="section" id="page3">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Featured <span style="color:var(--primary-blue)">Projects</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🚀 Portfolio Web</h3>
+                    <p>Modern glassmorphism design with neon blue theme.</p>
+                </div>
+                <div class="card">
+                    <h3>🔐 Secure Auth</h3>
+                    <p>React based login system with validation.</p>
+                </div>
+                <div class="card">
+                    <h3>🛒 E-Store UI</h3>
+                    <p>Clean and responsive e-commerce landing page.</p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="showPage('page2')">Back</button>
+                <button class="btn" onclick="showPage('pageHobbies')">Hobbies <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="section" id="pageHobbies">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px;">My <span style="color:var(--primary-blue)">Hobbies & Interests</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🎨 2D Animation</h3>
+                    <p>Creating digital stories and bringing characters to life through motion.</p>
+                </div>
+                <div class="card">
+                    <h3>📸 Creative Design</h3>
+                    <p>Exploring new trends in UI/UX and graphic storytelling.</p>
+                </div>
+                <div class="card">
+                    <h3>💡 Continuous Learning</h3>
+                    <p>Staying updated with the latest tech stacks and web innovations.</p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="showPage('page3')">Back</button>
+                <button class="btn" onclick="showPage('page4')">Contact Me <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="section" id="page4">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Let's Build <span style="color:var(--primary-blue)">Something </span></h2>
+            <div class="card" style="width: 100%; text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    <i class="fas fa-envelope" style="color: var(--primary-blue);"></i> 
+                    <a href="mailto:logashreevetrivelrajamohan@gmail.com" class="contact-link">logashreevetrivelrajamohan@gmail.com</a>
+                </p>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    <i class="fas fa-phone" style="color: var(--primary-blue);"></i> 
+                    <a href="tel:+916369161979" class="contact-link">+91 63691 61979</a>
+                </p>
+                <p style="font-size: 1.2rem;">
+                    <i class="fab fa-linkedin" style="color: var(--primary-blue);"></i> 
+                    <a href="https://www.linkedin.com/in/logashree-v0524" target="_blank" class="contact-link">https://www.linkedin.com/in/logashree-v0524</a>
+                </p>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="showPage('pageHobbies')">Back</button>
+                <button class="btn" onclick="location.reload()">Home <i class="fas fa-home"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => {
+                s.classList.remove('active');
+                s.style.display = 'none';
+            });
+
+            const activePage = document.getElementById(pageId);
+            activePage.style.display = 'flex';
+            
+            setTimeout(() => {
+                activePage.classList.add('active');
+            }, 50);
+        }
+    </script>
+</body>
+</html>
